@@ -108,8 +108,8 @@ export default function Choice() {
 
             <Grid container spacing={4} sx={gridContainer}>
                 {gridItems.map((item, id) => (
-                    // @ts-ignore
-                    <Grid key={id} xs={12} sm={6} md={3} sx={{
+                    
+                    <Grid key={id} size ={{ xs:12 , sm:6 , md:4}} sx={{
                         height: '240px',
                         width: '320px',
                         display: 'flex',

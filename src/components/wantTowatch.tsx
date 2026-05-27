@@ -19,7 +19,7 @@ export default function Watchlist() {
 
     const navigate = useNavigate();
 
-    const { data, watchlist } = useContext(DataContext) as { data: any[]; watchlist: number[] };
+    const { data, watchlist } = useContext(DataContext) as { data: any[]; watchlist: (number | string)[]; };
 
     const { name,email } = useSelector((state: any) => state.auth);
 

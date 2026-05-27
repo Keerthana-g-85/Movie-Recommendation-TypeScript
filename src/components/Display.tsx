@@ -31,7 +31,7 @@ type DataContextType = {
     data: Idata[] | undefined;
     choice: string[];
     setChoice: React.Dispatch<React.SetStateAction<string[]>>;
-    watchlist: any[];
+    watchlist: number | string ;
     setWatchlist: React.Dispatch<React.SetStateAction<any[]>>;
 };
 
@@ -180,7 +180,7 @@ export default function Display() {
 
                                 <Typography sx={textStyle}> Age: {movie.age} </Typography>
 
-                                <Watch movie={{ id: Number(movie.id) }}/>
+                                <Watch movie={movie} />
 
                             </CardContent>
                         </Card>

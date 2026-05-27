@@ -26,8 +26,8 @@ export type DataContextType = {
     data: Idata[];
     choice: string[];
     setChoice: React.Dispatch<React.SetStateAction<string[]>>;
-    watchlist: any[];
-    setWatchlist: React.Dispatch<React.SetStateAction<any[]>>;
+    watchlist: (number | string)[] ;
+    setWatchlist: React.Dispatch<React.SetStateAction<(number | string)[]>>;
 };
 
 export const DataContext = createContext<DataContextType | null >(null);
@@ -39,7 +39,7 @@ export default function App() {
 
     const [data,setData] = useState<Idata[]>([]);
     const [choice,setChoice] = useState<string[]>([]);
-    const [watchlist, setWatchlist] = useState<any[]>([]);
+    const [watchlist, setWatchlist] = useState<(number | string)[]>([]);
 
     useEffect(() => {
         fetch('http://localhost:3000/data')

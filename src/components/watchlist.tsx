@@ -6,13 +6,12 @@ import { DataContext } from '../App';
 
 interface WatchProps {
     movie: {
-        id: number;
+        id: string | number;
     };
 }
-
 export default function Watch({ movie }: WatchProps) {
     
-    const { watchlist, setWatchlist } = useContext(DataContext) as { watchlist: number[]; setWatchlist: (watchlist: number[]) => void };
+    const { watchlist, setWatchlist } = useContext(DataContext) as { watchlist: (number | string)[]; setWatchlist: (watchlist: (string | number)[]) => void};
     
     const [add, setAdd] = useState(false);
 
@@ -35,6 +34,7 @@ export default function Watch({ movie }: WatchProps) {
             setWatchlist([...watchlist, movie.id]);
         }
     }
+    console.log(movie.id);
 
     const button = {
         marginRight: '10px',
