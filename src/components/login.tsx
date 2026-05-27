@@ -1,19 +1,20 @@
-import { GoogleLogin } from '@react-oauth/google';
+import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
 import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
-import { getName } from '../redux/userSlice';
+import { getName } from '../redux/userSlice.ts';
 import { Box, TextField, Button, Typography, Stack, Container } from '@mui/material';
 
 export default function Login() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    const handleSuccess = (credentialResponse) => {
-        const decoded = jwtDecode(credentialResponse.credential);
+    const handleSuccess = (credentialResponse: CredentialResponse) => {
+        const decoded = jwtDecode<{ name: string; email: string }>(credentialResponse?.credential as string);
         dispatch(getName({ name: decoded.name, email: decoded.email }));
         navigate('/choice');
     };
+
 
     return (
         <Container component='body' sx={{bgcolor:'black',flexGrow:1}}>

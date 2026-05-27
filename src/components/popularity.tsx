@@ -6,8 +6,24 @@ import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
+interface Movie {
+    id: number;
+    popularity: number;
+    poster_path: string;
+    original_title: string;
+    genre: string;
+    release_date: string;
+    age: string;
+}
+
+type DataContextType = {
+    data: Movie[];
+} | null;
+
 export default function Popularity() {
-    const { data } = useContext(DataContext);
+    const context = useContext(DataContext) as DataContextType;
+    if (!context) return null;
+    const { data } = context;
 
     const topten = [...data]
         .sort((a, b) => b.popularity - a.popularity)

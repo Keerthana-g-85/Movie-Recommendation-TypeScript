@@ -4,25 +4,42 @@ import { CssBaseline } from '@mui/material';
 
 import  Display  from './components/Display.jsx';
 import Choice from './components/choice.jsx';
-import Recommandation from './components/Recommandation.jsx';
+import Recommandation from './components/Recommandation.js';
 import Watchlist from './components/wantTowatch.jsx';
 import Login from './components/login.jsx';
-import './App.css'
 
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const Cast = lazy(() => import('./components/Inside.jsx'));
+type  Idata = {
+    original_title : string ;
+    popularity : number ;
+    genre : string ;
+    overview : string ;
+    age : string ;
+    id : string | number;
+    release_date : string;
+    poster_path : string ;
+}
 
-export const DataContext = createContext('');
+export type DataContextType = {
+    data: Idata[];
+    choice: string[];
+    setChoice: React.Dispatch<React.SetStateAction<string[]>>;
+    watchlist: any[];
+    setWatchlist: React.Dispatch<React.SetStateAction<any[]>>;
+};
+
+export const DataContext = createContext<DataContextType | null >(null);
 
 const clientId = '686895826552-7gn0edjffijutht6hnkquhp47cnhbe1j.apps.googleusercontent.com';
 
 
 export default function App() {
 
-    const [data,setData] = useState([]);
-    const [choice,setChoice] = useState([]);
-    const [watchlist, setWatchlist] = useState([]);
+    const [data,setData] = useState<Idata[]>([]);
+    const [choice,setChoice] = useState<string[]>([]);
+    const [watchlist, setWatchlist] = useState<any[]>([]);
 
     useEffect(() => {
         fetch('http://localhost:3000/data')

@@ -1,27 +1,56 @@
 import { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router';
 
+import Grid from '@mui/material/Grid';
+import { Button, Typography, Container } from '@mui/material';
 
-import { Grid, Button, Typography} from '@mui/material';
-import {Container} from '@mui/material';
-
-import { DataContext } from '../App.jsx';
+import { DataContext } from '../App';
 
 export default function Choice() {
 
-    const { choice, setChoice } = useContext(DataContext);
+    const context = useContext(DataContext);
+
+    if (!context) return null;
+    const { choice, setChoice } = context;
+
+
+    type Genre =
+        | 'Horror'
+        | 'Comedy'
+        | 'Thriller'
+        | 'Drama'
+        | 'Family'
+        | 'Romance'
+        | 'Fantasy'
+        | 'Adventure'
+        | 'Animation'
+        | 'Action'
+        | 'SciFi'
+        | 'Mystery';
+
     const [disable, setDisable] = useState(true);
-    const [select, setSelect] = useState({
-        Horror: false, Comedy: false, Thriller: false, Drama: false,
-        Family: false, Romance: false, Fantasy: false, Adventure: false,
-        Animation: false, Action: false, SciFi: false, Mystery: false,
+    const [select, setSelect] = useState<Record<Genre, boolean>>({
+        Horror: false,
+        Comedy: false,
+        Thriller: false,
+        Drama: false,
+        Family: false,
+        Romance: false,
+        Fantasy: false,
+        Adventure: false,
+        Animation: false,
+        Action: false,
+        SciFi: false,
+        Mystery: false,
     });
 
     const navigate = useNavigate();
 
-    const gridItems = ['Horror', 'Comedy', 'Thriller', 'Drama', 'Family', 'Romance', 'Fantasy', 'Adventure', 'Animation', 'Action', 'SciFi', 'Mystery'];
+    const gridItems: Genre[] = [
+        'Horror', 'Comedy', 'Thriller', 'Drama', 'Family', 'Romance', 'Fantasy', 'Adventure', 'Animation', 'Action', 'SciFi', 'Mystery',
+    ];
 
-    function handleChoices(genre) {
+    function handleChoices(genre: Genre) {
         setSelect((prev) => ({ ...prev, [genre]: !prev[genre] }));
         setChoice((prev) => {
             if (prev.includes(genre)) {
@@ -79,7 +108,8 @@ export default function Choice() {
 
             <Grid container spacing={4} sx={gridContainer}>
                 {gridItems.map((item, id) => (
-                    <Grid key={id} md={3} sx={{
+                    // @ts-ignore
+                    <Grid key={id} xs={12} sm={6} md={3} sx={{
                         height: '240px',
                         width: '320px',
                         display: 'flex',
@@ -104,7 +134,7 @@ export default function Choice() {
     );
 }
 
-function ChildChoice({ handleClick, label }) {
+function ChildChoice({ handleClick, label }: { handleClick: () => void; label: string }) {
     const childButton = {
         width: '100%',
         height: '100%',

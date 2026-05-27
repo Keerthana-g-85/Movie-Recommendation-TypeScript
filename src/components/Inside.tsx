@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { useParams , useNavigate } from 'react-router';
-import { DataContext } from '../App.jsx';
+import { DataContext } from '../App';
 
 import Grid from '@mui/material/Grid';
 import Card from '@mui/material/Card';
@@ -13,13 +13,14 @@ import Button from '@mui/material/Button';
 import { useSelector } from 'react-redux';
 
 export default function Cast() {
-    const { data } = useContext(DataContext);
+    const context = useContext(DataContext);
     const { id } = useParams();
     const navigate = useNavigate();
 
-    const { name,email } = useSelector((state) => state.auth);
+    const { name,email } = useSelector((state: any) => state.auth);
 
-    const moviedata = data[id]?.casts;
+    const data = context?.data as any[] | undefined;
+    const moviedata = id && data ? data[Number(id)]?.casts ?? [] : [];
 
     const cast = {
         height: '350px',
@@ -103,7 +104,7 @@ export default function Cast() {
             </Typography>
 
             <Grid container spacing={4}>
-                {moviedata.map((movie) => (
+                {moviedata.map((movie : any) => (
                     <Grid size={{ xs: 12, sm: 6, md: 4 }} key={movie.id}>
                         <Card sx={cast}>
                             <CardMedia

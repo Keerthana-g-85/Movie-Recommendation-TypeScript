@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { DataContext } from '../App';
+import { DataContext } from '../App.tsx';
 
 import Grid from '@mui/material/Grid';
 import Card from '@mui/material/Card';
@@ -19,9 +19,9 @@ export default function Watchlist() {
 
     const navigate = useNavigate();
 
-    const { data, watchlist } = useContext(DataContext);
+    const { data, watchlist } = useContext(DataContext) as { data: any[]; watchlist: number[] };
 
-    const { name,email } = useSelector((state) => state.auth);
+    const { name,email } = useSelector((state: any) => state.auth);
 
     const wantMovie = data.filter((movie) => watchlist.includes(movie.id));
 

@@ -57,9 +57,15 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
 }));
 
-export default function ButtonAppBar({ search, setSearch , setFilter }) {
+interface props {
+    search : string ,
+    setSearch :  React.Dispatch<React.SetStateAction<string>>;
+    setFilter : React.Dispatch<React.SetStateAction<string>>;
+}
 
-    const { name,email } = useSelector((state) => state.auth);
+export default function ButtonAppBar({ search, setSearch , setFilter } :props) {
+
+    const { name,email } = useSelector((state: any) => state.auth);
 
     const [anchorEl, setAnchorEl] = useState(null);
     const open = Boolean(anchorEl);
@@ -68,11 +74,11 @@ export default function ButtonAppBar({ search, setSearch , setFilter }) {
     
     const grid = ['Horror', 'Comedy','Thriller','Drama','Family','Romance','Fantasy','Adventure','Animation','Action','SciFi','Mystery'];
 
-    const handleClick = (event) => {
+    const handleClick = (event :any) => {
         setAnchorEl(event.currentTarget);
     };
 
-    const handleClose = (item) => {
+    const handleClose = (item : string) => {
         console.log(item);
         if (typeof item === 'string') {
             setFilter(item);

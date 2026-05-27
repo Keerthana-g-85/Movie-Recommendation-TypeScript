@@ -4,8 +4,16 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import BookmarkAddIcon from '@mui/icons-material/BookmarkAdd';
 import { DataContext } from '../App';
 
-export default function Watch({ movie }) {
-    const { watchlist, setWatchlist } = useContext(DataContext);
+interface WatchProps {
+    movie: {
+        id: number;
+    };
+}
+
+export default function Watch({ movie }: WatchProps) {
+    
+    const { watchlist, setWatchlist } = useContext(DataContext) as { watchlist: number[]; setWatchlist: (watchlist: number[]) => void };
+    
     const [add, setAdd] = useState(false);
 
     const inWatchlist = watchlist.includes(movie.id);

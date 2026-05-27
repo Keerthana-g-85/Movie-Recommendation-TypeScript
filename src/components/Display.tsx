@@ -2,11 +2,11 @@ import { useState, useEffect, useContext} from 'react';
 import { Link } from 'react-router';
 
 
-import Recommendation from './Recommandation.jsx';
-import Popularity from './popularity.jsx';
-import Watch from './watchlist.jsx';
-import ButtonAppBar from './navigation.jsx';
-import { DataContext } from '../App.jsx';
+import Recommendation from './Recommandation';
+import Popularity from './popularity';
+import Watch from './watchlist';
+import ButtonAppBar from './navigation';
+import { DataContext  } from '../App';
 
 
 import Grid from '@mui/material/Grid';
@@ -15,11 +15,41 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+// import DataContextType from '../App'
+
+type  Idata = {
+    original_title : string ;
+    popularity : number ;
+    genre : string ;
+    overview : string ;
+    age : string ;
+    id : number;
+    release_date : string;
+    poster_path : string ;
+}
+type DataContextType = {
+    data: Idata[] | undefined;
+    choice: string[];
+    setChoice: React.Dispatch<React.SetStateAction<string[]>>;
+    watchlist: any[];
+    setWatchlist: React.Dispatch<React.SetStateAction<any[]>>;
+};
+
+interface WatchProps {
+    movie: {
+        id: Idata;
+    };
+}
 
 
 export default function Display() {
 
-    const { data } = useContext(DataContext);
+    // const { data } = useContext(DataContext);
+    const context = useContext(DataContext)
+
+    const data = context?.data ;
+    console.log('-----', data);
+    
 
     const [search, setSearch] = useState('');
     const [debounce, setDebounce] = useState('');
@@ -33,7 +63,7 @@ export default function Display() {
         return () => clearTimeout(debounceTimer);
     }, [search]);
 
-    const filteredMovies = data.filter((movie) => {
+    const filteredMovies = data?.filter((movie) => {
         const searchMovie =
             movie.original_title.toLowerCase().includes(debounce.toLowerCase()) ||
             String(movie.popularity).startsWith(debounce) ||
@@ -100,6 +130,11 @@ export default function Display() {
         textAlign: 'center',
         marginBottom: '15px',
     }
+    interface props {
+    search : string ,
+    setSearch :  React.Dispatch<React.SetStateAction<string>>;
+    setFilter : React.Dispatch<React.SetStateAction<string>>;
+}
     return (
         <Box sx={box} >
             <ButtonAppBar search={search} setSearch={setSearch} setFilter={setFilter}/>
@@ -115,7 +150,7 @@ export default function Display() {
             <Typography sx={heading}> Movies </Typography>
 
             <Grid container spacing={4} sx={{ padding: '20px' }}>
-                {filteredMovies.map((movie, id) => (
+                {filteredMovies?.map((movie , id : number ) => (
                     <Grid size={{ xs: 12, md: 4 }} key={movie.id}>
                         <Card sx={ card }>
                             <Link to={`/cast/${id}`} style={{ textDecoration: 'none' }} >
@@ -145,7 +180,7 @@ export default function Display() {
 
                                 <Typography sx={textStyle}> Age: {movie.age} </Typography>
 
-                                <Watch movie={movie} />
+                                <Watch movie={{ id: Number(movie.id) }}/>
 
                             </CardContent>
                         </Card>

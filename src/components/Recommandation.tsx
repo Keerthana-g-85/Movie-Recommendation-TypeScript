@@ -6,8 +6,26 @@ import CardMedia from '@mui/material/CardMedia';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
+type Movie = {
+    id: string | number;
+    genre: string;
+    poster_path: string;
+    original_title: string;
+    release_date: string;
+    popularity: string | number;
+    age: string | number;
+};
+
+type RecommendationContext = {
+    data: Movie[];
+    choice: string[];
+};
+
 export default function Recommendation() {
-    const { data, choice } = useContext(DataContext);
+    
+    const context = useContext(DataContext) as RecommendationContext | undefined;
+    if (!context) return null; 
+    const { data, choice } = context;
 
     const text = {
         fontSize: '14px',
